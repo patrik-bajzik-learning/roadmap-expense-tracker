@@ -1,66 +1,141 @@
-# Expense tracker
+# Expense Tracker
 
-A simple expense tracker application built with **Spring Boot** and Java, 
-using **Maven** as the build tool. This application allows users to easily 
-track their expenses, categorize them, and view their spending over time.
-The output is stored to JSON file called `expenses.json` in the root of the 
-project.
+A command-line expense tracking application built with Java,
+Spring Boot, and Maven as part of the Roadmap.sh backend
+learning path.
+
+**Original assignment:**
+[Expense Tracker](https://roadmap.sh/projects/expense-tracker)
 
 ## Features
-- add an expense with a description and amount
-- delete an expense via ID
-- update an expense amount via ID
-- view all expenses
-- view a summary of all expenses
-- view a summary of expenses for a specific month/year
+
+- Add expenses with a description and amount.
+- Delete expenses by ID.
+- Update expense amounts by ID.
+- List recorded expenses.
+- Calculate total expenses.
+- Calculate expense summaries by month or year.
+- Persist expense records in a local JSON file.
+
+## Technology Stack
+
+| Technology | Purpose |
+| --- | --- |
+| Java 21 | Application development |
+| Spring Boot 3.4.4 | Application framework |
+| Maven | Build and dependency management |
+| Jackson | JSON serialization and deserialization |
+| JUnit | Basic application context testing |
+
+## Prerequisites
+
+- Java Development Kit (JDK) 21
+- Internet connection for the initial dependency download
+
+The Maven Wrapper is included in the repository. A separate
+Maven installation is not required.
 
 ## Build
+
 ```bash
 ./mvnw clean package
-cp target/expense-tracker-0.0.1-SNAPSHOT.jar ~/.local/bin/expense-tracker.jar
 ```
 
-## Run
+## Usage
+
+Run the application using the generated executable JAR:
+
 ```bash
-expense-tracker [COMMAND] --key "value" [anotherKey "value2" ...]
+java -jar target/expense-tracker-0.0.1-SNAPSHOT.jar --help
 ```
 
-## Output
+For convenience, define a temporary shell function:
+
 ```bash
-expense-tracker add --description "Obed" --amount "12"
-# Expense added successfully (ID: 1)
+expense-tracker() {
+    java -jar target/expense-tracker-0.0.1-SNAPSHOT.jar "$@"
+}
+```
 
-expense-tracker add --description "Desiata" --amount "5"
-# Expense added successfully (ID: 2)
+The following commands assume that the shell function has
+been defined and that the current directory is the project root.
 
+### Add expenses
+
+```bash
+expense-tracker add --description "Lunch" --amount 12
+expense-tracker add --description "Snack" --amount 5
+```
+
+### List expenses
+
+```bash
 expense-tracker list
-# ID   Date            Description     Amount
-# 1    2025-04-06      Obed            12€    
-# 2    2025-04-06      Desiata         5€
-
-expense-tracker summary
-# Total expenses: 17€
-
- expense-tracker update --id 1 --amount 20
-# Expense updated successfully
-
-expense-tracker summary --month 4
-# Total expenses for April: 25
-
-expense-tracker summary --month 04
-# Total expenses for April: 25
-
-expense-tracker delete --id 1
-# Expense deleted successfully
-
-expense-tracker summary --year 2025
-# Total expenses in 2025: 5
 ```
 
-## Technologies
-- **Java SDK (Version 21)**: Core language for backend development
-- **Spring Boot**: Framework for building the application
-- **Maven**: Dependency management and build tool
+### Update an expense
 
-## Environments
-- Running on: **WSL (Windows Subsystem for Linux)**
+```bash
+expense-tracker update --id 1 --amount 20
+```
+
+### Delete an expense
+
+```bash
+expense-tracker delete --id 1
+```
+
+### Expense summaries
+
+```bash
+expense-tracker summary
+expense-tracker summary --month 4
+expense-tracker summary --year 2025
+```
+
+## Data Storage
+
+Expenses are stored in an `expenses.json` file in the
+current working directory.
+
+Each expense contains an ID, date, description, and amount.
+The application creates the file automatically when required.
+
+The generated data file is excluded from version control.
+
+## Tests
+
+```bash
+./mvnw test
+```
+
+The original project includes a basic Spring Boot application
+context test, rather than a comprehensive functional test suite.
+
+## Known Limitations
+
+- Expense categories are not implemented.
+- Expense calculations use integer amounts.
+- Expense IDs are reassigned after deletion.
+- Monthly summaries are not restricted to a particular year.
+- Argument parsing and input validation are limited.
+
+## Project Status
+
+This project was developed as a learning exercise in 2025.
+
+The original implementation and Git history have been
+recovered from the historical backend monorepo.
+
+The project is archived and is no longer actively maintained.
+
+## License
+
+This project is licensed under the [MIT License](LICENSE).
+
+## Author
+
+Patrik Bajzík
+
+- [GitHub](https://github.com/patrik-bajzik)
+- [Website](https://www.patrikbajzik.sk/)
